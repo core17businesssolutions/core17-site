@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core17 Business Solutions</title>
+  <!-- TailwindCSS via CDN for quick prototyping -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js for 3D background effects -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <!-- Stripe.js for checkout (placeholders) -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <!-- Custom styles -->
+  <style>
+    /* Custom scrollbar for a sleek look */
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+    body::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <!-- Hero Section with 3D background -->
+  <section class="relative flex flex-col items-center justify-center min-h-screen overflow-hidden">
+    <!-- 3D Canvas -->
+    <canvas id="threeCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Content Overlay -->
+    <div class="relative z-10 text-center px-6 py-20">
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+        Core17 Business Solutions
+      </h1>
+      <p id="tagline" class="text-xl md:text-2xl font-light mb-6 text-gray-300"></p>
+      <a href="https://calendly.com/core17/30min" target="_blank" rel="noopener noreferrer"
+        class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-full transition-colors duration-300">
+        Book a 30‑Minute Discovery Call
+      </a>
+    </div>
+    <!-- Dark overlay to enhance contrast -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-20 px-6 md:px-20 bg-gray-950">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">What We Offer</h2>
+    <div class="grid gap-12 md:grid-cols-3">
+      <!-- AI Receptionists -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <h3 class="text-2xl font-semibold mb-4">AI Receptionists</h3>
+        <p class="text-gray-400 mb-6">Automate your front‑office with natural, conversational AI agents that greet, qualify, and book appointments 24/7.</p>
+        <button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-full font-medium">Learn More</button>
+      </div>
+      <!-- Custom Websites -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <h3 class="text-2xl font-semibold mb-4">Custom Websites</h3>
+        <p class="text-gray-400 mb-6">We craft bespoke, high‑performance sites built for conversion—showcasing your brand with futuristic aesthetics and minimal design.</p>
+        <button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-full font-medium">Learn More</button>
+      </div>
+      <!-- Price Estimation Bots -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <h3 class="text-2xl font-semibold mb-4">Price Estimation Bots</h3>
+        <p class="text-gray-400 mb-6">Let smart bots handle upfront quoting—useful for prospects to get an estimate before they speak with you.</p>
+        <button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-full font-medium">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Core17 Section -->
+  <section class="py-20 px-6 md:px-20">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Why Choose Core17?</h2>
+    <div class="grid gap-12 md:grid-cols-3">
+      <div class="flex flex-col items-center text-center">
+        <div class="bg-purple-600 p-4 rounded-full mb-4">
+          <!-- circle icon using pure CSS -->
+          <div class="w-8 h-8 bg-white rounded-full"></div>
+        </div>
+        <h4 class="text-xl font-semibold mb-2">End‑to‑End Service</h4>
+        <p class="text-gray-400">From AI receptionists to website creation and quoting bots, we provide a complete solution—no need to juggle multiple providers.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="bg-purple-600 p-4 rounded-full mb-4">
+          <div class="w-8 h-8 bg-white rounded-full"></div>
+        </div>
+        <h4 class="text-xl font-semibold mb-2">Human‑Centric AI</h4>
+        <p class="text-gray-400">Our technology uses natural language and empathetic tone to engage your customers like a real person would.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="bg-purple-600 p-4 rounded-full mb-4">
+          <div class="w-8 h-8 bg-white rounded-full"></div>
+        </div>
+        <h4 class="text-xl font-semibold mb-2">Easy Integration</h4>
+        <p class="text-gray-400">Integrate with your existing workflows—connect calendars, payment systems, and CRM tools effortlessly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 px-6 md:px-20 bg-gray-950">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Plans & Pricing</h2>
+    <div class="grid gap-12 md:grid-cols-3">
+      <!-- Starter Plan -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col">
+        <h3 class="text-2xl font-semibold mb-4">Starter</h3>
+        <p class="text-purple-400 text-4xl font-bold mb-4">Placeholder</p>
+        <p class="text-gray-400 mb-6 flex-grow">Basic AI receptionist and templated website. Ideal for startups getting their first virtual assistant.</p>
+        <button onclick="subscribe('starter')"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full font-medium">Subscribe</button>
+      </div>
+      <!-- Growth Plan -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col">
+        <h3 class="text-2xl font-semibold mb-4">Growth</h3>
+        <p class="text-purple-400 text-4xl font-bold mb-4">Placeholder</p>
+        <p class="text-gray-400 mb-6 flex-grow">AI receptionist, custom website, and price estimation bot. Best for growing businesses wanting a unified experience.</p>
+        <button onclick="subscribe('growth')"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full font-medium">Subscribe</button>
+      </div>
+      <!-- Scale Plan -->
+      <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col">
+        <h3 class="text-2xl font-semibold mb-4">Scale</h3>
+        <p class="text-purple-400 text-4xl font-bold mb-4">Placeholder</p>
+        <p class="text-gray-400 mb-6 flex-grow">All features plus priority support, custom integrations, and analytics. Perfect for enterprises ready to scale.</p>
+        <button onclick="subscribe('scale')"
+          class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full font-medium">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-6 md:px-20">
+    <div class="bg-purple-600 rounded-2xl p-12 text-center shadow-xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to transform your business?</h2>
+      <p class="text-white/80 mb-6">Start a one‑week demo and see how Core17 can streamline your operations and elevate customer engagement.</p>
+      <a href="https://calendly.com/core17/30min" target="_blank" rel="noopener noreferrer"
+        class="inline-block bg-gray-900 hover:bg-black text-white font-semibold px-8 py-3 rounded-full transition-colors duration-300">Book Your Demo</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 py-10 text-center text-gray-500">
+    <p>© 2025 Core17 Business Solutions. All rights reserved.</p>
+    <p class="mt-2"><a href="mailto:info@core17.co" class="hover:text-purple-400">info@core17.co</a> • <a href="https://core17.co" class="hover:text-purple-400">core17.co</a></p>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script>
+    // Cycle through taglines
+    const taglines = [
+      "Turning Potential Into Performance.",
+      "Empowering Ambition, Delivering Results.",
+      "Innovation That Works for You.",
+      "Engineering Tomorrow’s Success, Today."
+    ];
+    let currentTagline = 0;
+    const taglineEl = document.getElementById('tagline');
+    function updateTagline() {
+      taglineEl.textContent = taglines[currentTagline];
+      currentTagline = (currentTagline + 1) % taglines.length;
+    }
+    updateTagline();
+    setInterval(updateTagline, 4000);
+
+    // Three.js 3D background
+    const canvas = document.getElementById('threeCanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 5;
+
+    // Add ambient and point light
+    const ambientLight = new THREE.AmbientLight(0xaaaaaa, 0.8);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xffffff, 1);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+
+    // Geometry: create a torus knot for a futuristic look
+    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+    const material = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, metalness: 0.7, roughness: 0.2 });
+    const knot = new THREE.Mesh(geometry, material);
+    scene.add(knot);
+
+    // Responsive canvas resizing
+    window.addEventListener('resize', () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    });
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      knot.rotation.x += 0.005;
+      knot.rotation.y += 0.005;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Stripe subscription placeholder
+    function subscribe(plan) {
+      // Replace the following with your real Stripe publishable key and price IDs
+      const STRIPE_PUBLISHABLE_KEY = 'pk_test_replace_me';
+      const priceIds = {
+        starter: 'price_starter',
+        growth: 'price_growth',
+        scale: 'price_scale',
+      };
+      const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+      stripe.redirectToCheckout({
+        lineItems: [
+          { price: priceIds[plan], quantity: 1 }
+        ],
+        mode: 'subscription',
+        successUrl: window.location.origin + '/success.html',
+        cancelUrl: window.location.origin + '/cancel.html'
+      }).then(function(result) {
+        if (result.error) {
+          alert(result.error.message);
+        }
+      });
+    }
+    window.subscribe = subscribe;
+  </script>
+</body>
+</html>
